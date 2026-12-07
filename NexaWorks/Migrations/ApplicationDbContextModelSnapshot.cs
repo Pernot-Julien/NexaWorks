@@ -87,17 +87,11 @@ namespace NexaWorks.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("SystemeIdSysteme")
-                        .HasColumnType("int");
-
-                    b.Property<int>("VersionProduitIdVersion")
-                        .HasColumnType("int");
-
                     b.HasKey("IdTicket");
 
-                    b.HasIndex("SystemeIdSysteme");
+                    b.HasIndex("IdSysteme");
 
-                    b.HasIndex("VersionProduitIdVersion");
+                    b.HasIndex("IdVersion");
 
                     b.ToTable("Tickets");
                 });
@@ -117,12 +111,9 @@ namespace NexaWorks.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("ProduitIdProduit")
-                        .HasColumnType("int");
-
                     b.HasKey("IdVersion");
 
-                    b.HasIndex("ProduitIdProduit");
+                    b.HasIndex("IdProduit");
 
                     b.ToTable("VersionsProduits");
                 });
@@ -146,13 +137,13 @@ namespace NexaWorks.Migrations
                 {
                     b.HasOne("NexaWorks.Models.Systeme", "Systeme")
                         .WithMany("Tickets")
-                        .HasForeignKey("SystemeIdSysteme")
+                        .HasForeignKey("IdSysteme")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("NexaWorks.Models.VersionProduit", "VersionProduit")
                         .WithMany("Tickets")
-                        .HasForeignKey("VersionProduitIdVersion")
+                        .HasForeignKey("IdVersion")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -165,7 +156,7 @@ namespace NexaWorks.Migrations
                 {
                     b.HasOne("NexaWorks.Models.Produit", "Produit")
                         .WithMany("Versions")
-                        .HasForeignKey("ProduitIdProduit")
+                        .HasForeignKey("IdProduit")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

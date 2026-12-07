@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 namespace NexaWorks.Models
+
 {
     public class VersionProduit
     {          
