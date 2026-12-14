@@ -22,7 +22,7 @@
 string statut = "Résolu";
 
 int? idProduit = 1;
-int? idVersion = 3;
+string? numeroVersion = "1.1";
 
 DateTime? dateDebut = new DateTime(2023, 1, 1);
 DateTime? dateFin = new DateTime(2024, 1, 1);
@@ -37,9 +37,10 @@ var requete = Tickets
 if (idProduit.HasValue)
     requete = requete.Where(t => t.VersionsProduits.IdProduit == idProduit.Value);
 
-// Filtre par version
-if (idVersion.HasValue)
-    requete = requete.Where(t => t.IdVersion == idVersion.Value);
+// Filtre par numéro de version
+if (!string.IsNullOrEmpty(numeroVersion))
+    requete = requete.Where(t =>
+        t.VersionsProduits.NumeroVersion == numeroVersion);
 
 // Filtre par date de résolution
 if (dateDebut.HasValue)

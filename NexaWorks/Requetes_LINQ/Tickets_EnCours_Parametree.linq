@@ -22,12 +22,12 @@
 string statut = "En cours";
 
 int? idProduit = 1;
-int? idVersion = 3;
+string? numeroVersion = "1.1";
 
 DateTime? dateDebut = new DateTime(2023, 1, 1);
-DateTime? dateFin = new DateTime(2024, 1, 1);
+DateTime? dateFin = null;
 
-List<string> motsCles = new() { "favoris" };
+List<string> motsCles = new();
 
 // Construction de la requête
 var requete = Tickets
@@ -36,8 +36,9 @@ var requete = Tickets
 if (idProduit.HasValue)
     requete = requete.Where(t => t.VersionsProduits.IdProduit == idProduit.Value);
 
-if (idVersion.HasValue)
-    requete = requete.Where(t => t.IdVersion == idVersion.Value);
+if (!string.IsNullOrEmpty(numeroVersion))
+    requete = requete.Where(t =>
+        t.VersionsProduits.NumeroVersion == numeroVersion);
 
 if (dateDebut.HasValue)
     requete = requete.Where(t => t.DateCreation >= dateDebut.Value);
